@@ -39,13 +39,3 @@
     }
   ]
 }
-{
-  "products": [
-    {"id":1,"name":"Laptop","category":"Electronics","price":850},
-    {"id":2,"name":"Headphones","category":"Accessories","price":45},
-    {"id":3,"name":"T-Shirt","category":"Clothing","price":25},
-    {"id":4,"name":"Monitor","category":"Electronics","price":240},
-    {"id":5,"name":"Keyboard","category":"Accessories","price":60},
-    {"id":6,"name":"Jeans","category":"Clothing","price":40}
-  ]
-}
