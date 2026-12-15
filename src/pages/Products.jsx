@@ -13,7 +13,7 @@ function Products() {
   const cartItems = useSelector(state => state.cart.items);
 
   useEffect(() => {
-    fetch('http://localhost:3000/products')
+   fetch('/products.json')
       .then(response => {
         if (!response.ok) throw new Error('Could not load products');
         return response.json();
