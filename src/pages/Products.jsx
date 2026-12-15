@@ -13,14 +13,25 @@ function Products() {
   const cartItems = useSelector(state => state.cart.items);
 
   useEffect(() => {
-   fetch('/products.json')
-      .then(response => {
-        if (!response.ok) throw new Error('Could not load products');
-        return response.json();
-      })
-      .then(data => setProducts(data))
-      .catch(() => setError('Unable to load products. Start the API server.'))
-      .finally(() => setLoading(false));
+    async function fetchProducts() {
+      try {
+        const response = await fetch('/products.json');
+
+        if (!response.ok) {
+          throw new Error('Could not load products');
+        }
+
+        const data = await response.json();
+
+        setProducts(Array.isArray(data) ? data : data.products || []);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchProducts();
   }, []);
 
   const filteredProducts = products.filter(product =>
@@ -28,22 +39,22 @@ function Products() {
   );
 
   const cartCount = cartItems.reduce(
-    (total, item) => total + item.quantity, 0
+    (total, item) => total + item.quantity,
+    0
   );
 
   if (loading) return <h2>Loading products...</h2>;
-  if (error) return <p className="error">{error}</p>;
+
+  if (error) return <h2>{error}</h2>;
 
   return (
-    <section>
-      <div className="section-heading">
-        <h1>Our Products</h1>
-        <span>Cart Items: {cartCount}</span>
-      </div>
+    <div className="container">
+      <h1>Our Products</h1>
+
+      <h3>Cart Items: {cartCount}</h3>
 
       <input
-        aria-label="Search products"
-        className="search"
+        type="text"
         placeholder="Search products..."
         value={search}
         onChange={e => setSearch(e.target.value)}
@@ -52,13 +63,12 @@ function Products() {
       {filteredProducts.length === 0 ? (
         <p>No products found.</p>
       ) : (
-        <div className="product-grid">
+        <div className="products-grid">
           {filteredProducts.map(product => (
             <div className="product-card" key={product.id}>
-              <div className="product-icon">🛍️</div>
-              <h3>{product.name}</h3>
-              <p>{product.category}</p>
-              <h3>${product.price}</h3>
+              <h2>{product.name}</h2>
+              <p>Category: {product.category}</p>
+              <p>Price: ${product.price}</p>
 
               <button onClick={() => dispatch(addToCart(product))}>
                 Add to Cart
@@ -67,7 +77,7 @@ function Products() {
           ))}
         </div>
       )}
-    </section>
+    </div>
   );
 }
 
